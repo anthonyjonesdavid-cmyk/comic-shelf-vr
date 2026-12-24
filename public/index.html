@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David's WebXR Test Room</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213d">
+<style>
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#14213d;color:#fff;overflow:hidden}
+  #panel{position:fixed;inset:0;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:radial-gradient(circle at 50% 30%,#24406e,#14213d 65%)}
+  .card{max-width:560px;text-align:center}
+  h1{font-size:42px;margin:0 0 12px} p{font-size:19px;line-height:1.5;color:#dbe7ff}
+  #version{display:inline-block;padding:6px 12px;border:1px solid #7fa6e8;border-radius:999px;color:#bcd2ff;font-weight:700}
+  button{font-size:24px;font-weight:800;padding:18px 34px;border:0;border-radius:16px;background:#fca311;color:#14213d;cursor:pointer;margin-top:18px}
+  button:disabled{opacity:.45;cursor:not-allowed} #status{min-height:28px;font-weight:650}
+  canvas{display:block}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div id="panel"><div class="card">
+  <span id="version">Version 1.0 · Dec 10, 2026</span>
+  <h1>WebXR Test Room</h1>
+  <p>A small room with a table, balls, and cubes. Point at an object, then hold the trigger — or pinch with your hand — to pick it up. Release to drop it.</p>
+  <button id="enter" disabled>Checking headset…</button>
+  <p id="status"></p>
+</div></div>
+<script type="module" src="app.js?v=1.0-2026-12-10"></script>
+</body>
+</html>
