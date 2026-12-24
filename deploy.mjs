@@ -30,6 +30,12 @@ types['/comic-shelf/app.js']='text/javascript; charset=utf-8';
 types['/comic-shelf/issues.js']='text/javascript; charset=utf-8';
 files['/comic-shelf/drive.js']=read('comic-shelf/drive.js');
 types['/comic-shelf/drive.js']='text/javascript; charset=utf-8';
+// iPad Comic Shelf app icon (SVG only — the deploy map is UTF-8 text, so the
+// PNG icon set stays local-only) + this app's own manifest.
+files['/comic-shelf/icon.svg']=read('comic-shelf/icon.svg');
+types['/comic-shelf/icon.svg']='image/svg+xml';
+files['/comic-shelf/manifest.webmanifest']=read('comic-shelf/manifest.webmanifest');
+types['/comic-shelf/manifest.webmanifest']='application/manifest+json; charset=utf-8';
 // Covers/pages live in the separate R2 bucket comic-shelf-vr (KV hit limits at 151 issues).
 const CODE_HASH='8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'; // SHA-256 of David's reading code; code itself is never in source/client
 const UPLOAD_HASH=process.env.SHELF_UPLOAD_HASH||''; // temporary bulk-upload gate, empty in normal deploys

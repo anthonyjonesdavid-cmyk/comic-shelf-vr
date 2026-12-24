@@ -4,14 +4,14 @@ import { ISSUES } from './issues.js';
 import { driveTokenOK, driveJustRedirected, drivePreload, driveSignIn, driveRedirectSignIn,
   driveRefreshLibrary, driveCachedLibrary, groupSeries, driveCoverBlob,
   driveCachedCoverIds, driveCoverCached, driveBackfillCover,
-  driveOpenPdf, DriveNeedsAuth } from './drive.js?v=0.9.18-2026-12-24';
+  driveOpenPdf, DriveNeedsAuth } from './drive.js?v=0.9.19-2026-12-24';
 
 // Comic Shelf VR v0.7 — the iPad Comic Shelf coverflow (comic-shelf-fix
 // src/shelf.js makeCF + style.css .cf), in Quest passthrough with NO black
 // wall/backing: carousel, wood board, reader and controls float in the room.
 // All 151 Uncanny X-Men #177–327, circular, in issue order. Pages stay
 // code-gated; no analytics.
-export const VERSION = '0.9.18 · Dec 24, 2026';
+export const VERSION = '0.9.19 · Dec 24, 2026';
 const button = document.querySelector('#enter');
 const status = document.querySelector('#status');
 const panel = document.querySelector('#panel');

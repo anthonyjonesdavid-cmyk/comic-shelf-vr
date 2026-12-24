@@ -4,22 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comic Shelf</title>
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#e23636">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
-  /* iPad Comic Shelf (style.css :root): black, --el #1c1c1e, --el2 #2c2c2e,
-     --txt #f5f5f7, --mut #8e8e93, white pill buttons. Landing only —
-     in the headset there is no background, just passthrough. */
-  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','Segoe UI',Roboto,Arial,sans-serif;background:#000;color:#f5f5f7;overflow:hidden;-webkit-font-smoothing:antialiased}
-  #panel{position:fixed;inset:0;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#000}
-  .card{max-width:540px;text-align:center;background:#1c1c1e;border-radius:14px;padding:34px 36px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-  h1{font-size:34px;font-weight:700;margin:14px 0 10px;color:#fff} p{font-size:16px;line-height:1.5;color:#8e8e93}
-  p b{color:#f5f5f7}
-  #version{display:inline-block;padding:5px 12px;border-radius:999px;background:#2c2c2e;color:#8e8e93;font-size:13px;font-weight:600}
-  button{font-size:17px;font-weight:700;height:48px;padding:0 30px;border:0;border-radius:24px;background:#fff;color:#000;cursor:pointer;margin-top:18px}
-  button:active{opacity:.8} button:disabled{opacity:.35;cursor:not-allowed} #status{min-height:24px;font-size:14px;font-weight:600}
+  /* Comic-book landing (0.9.19): halftone dots, a cream comic panel with a
+     thick black border and hard offset shadow, Bangers title, primary
+     red/yellow/blue. Landing only — in the headset there is no background,
+     just passthrough. */
+  :root{--ink:#141414;--paper:#fffdf4;--red:#e23636;--yellow:#ffd23f;--blue:#1565d8}
+  html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue','Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  body{background-color:var(--blue);
+    background-image:radial-gradient(rgba(0,0,0,.30) 21%,transparent 22%),radial-gradient(rgba(255,255,255,.22) 21%,transparent 22%);
+    background-size:26px 26px;background-position:0 0,13px 13px}
+  #panel{position:fixed;inset:0;display:grid;place-items:center;padding:24px;box-sizing:border-box;overflow-y:auto}
+  .card{max-width:560px;width:100%;box-sizing:border-box;text-align:center;background:var(--paper);border:4px solid #000;border-radius:6px;padding:30px 32px 34px;box-shadow:12px 12px 0 #000}
+  h1{font-family:'Bangers','Arial Black',sans-serif;font-size:62px;font-weight:400;letter-spacing:2px;line-height:1;margin:18px 0 8px;color:var(--red);-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000;transform:rotate(-1.5deg)}
+  p{font-size:16px;line-height:1.55;color:#262626}
+  p b{color:#000}
+  .desc{text-align:left;margin:18px 0 6px}
+  #version{display:inline-block;font-family:'Bangers','Arial Black',sans-serif;font-size:16px;letter-spacing:1.5px;padding:6px 14px 4px;background:var(--yellow);color:#000;border:3px solid #000;border-radius:4px;transform:rotate(-2deg);box-shadow:4px 4px 0 #000}
+  button{font-family:'Bangers','Arial Black',sans-serif;font-size:25px;letter-spacing:1.5px;height:54px;padding:2px 34px 0;border:3px solid #000;border-radius:10px;background:var(--red);color:#fff;cursor:pointer;margin-top:16px;box-shadow:5px 5px 0 #000}
+  button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .btn2{font-size:16px;height:38px;padding:1px 16px 0;background:#fff;color:#000;border-radius:8px;box-shadow:4px 4px 0 #000;margin-top:10px}
+  .btn2:active{box-shadow:1px 1px 0 #000}
+  #drive{background:var(--blue);color:#fff}
+  #drive-redirect{background:var(--yellow);color:#000}
+  #status{min-height:24px;font-size:15px;font-weight:700;color:#000}
+  #drive-status,#drive-covers{font-size:13px;font-weight:600;color:#333;min-height:18px}
+  #drive-covers{margin-top:-8px}
   canvas{display:block}
-  input{font-size:22px;letter-spacing:8px;text-align:center;width:210px;height:48px;padding:0 12px;border-radius:10px;border:0;background:#2c2c2e;color:#fff;outline:none;margin-top:6px}
-  input::placeholder{color:#8e8e93;letter-spacing:2px} input:focus{box-shadow:0 0 0 2px #0a84ff}
+  input{font-size:22px;letter-spacing:8px;text-align:center;width:210px;height:48px;padding:0 12px;border-radius:8px;border:3px solid #000;background:#fff;color:#000;outline:none;margin-top:6px;box-shadow:4px 4px 0 #000}
+  input::placeholder{color:#777;letter-spacing:2px} input:focus{box-shadow:4px 4px 0 #000,0 0 0 4px var(--yellow)}
 </style>
 <!-- iPad spine display faces (open-licensed); titles fall back to system bold offline -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,21 +51,21 @@
 </head>
 <body>
 <div id="panel"><div class="card">
-  <span id="version">Prototype 0.9.18 · Dec 24, 2026</span>
+  <span id="version">Prototype 0.9.19 · Dec 24, 2026</span>
   <h1>Comic Shelf VR</h1>
   <input id="code" inputmode="numeric" autocomplete="off" placeholder="code" aria-label="Reading code"><br>
   <button id="enter" disabled>Checking headset…</button>
   <p id="status"></p>
-  <button id="drive" style="height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Connect Google Drive</button>
-  <button id="drive-redirect" style="display:none;height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Sign in here instead</button>
-  <p id="drive-status" style="font-size:13px;min-height:18px"></p>
-  <p id="drive-covers" style="font-size:13px;min-height:18px;margin-top:-8px"></p>
-  <p>All 151 Uncanny X-Men, #177–327 — just the shelf and the issues, in your actual room. <b>Drag</b> or use the <b>thumbstick</b> to spin it, tap a side cover to centre it, <b>tap the centred cover</b> to open it, hold it to inspect. <b>Grab the wood board</b> to move the shelf (thumbstick while holding: closer/farther and turn). Reading is just the comic: <b>drag the page</b> or push the thumbstick to scroll, <b>drag an edge handle</b> for width, hold the <b>grip</b> while pointing at it to move it, <b>B to go back</b>, <b>tap A for two-page spreads</b> (tap again for single pages), <b>hold A for a moment</b> to switch between your upright and reclined reader positions — each one remembers where you left it, and grip-moving the reclined comic re-aims its tilt at you, and <b>keep scrolling past the back cover</b> to open the next issue. <b>Click the thumbstick while reading</b> to switch between scrolling (the default) and one whole page at a time — flick the thumbstick down/up, swipe, or tap the right/left side to turn one page; one more next past the back cover opens the next issue. <b>Click a book spine under the shelf</b> to change series (drag the books sideways if there are more than fit; a thumbstick up/down flick still works too); the little <b>slider under the comic</b> dims the room while you read — the handles and slider fade away after a few seconds, point at them to bring them back. <b>Click the thumbstick</b> to spread the whole run across the room as a cover wall — click any cover to read it, B returns to the wall, B again (or another thumbstick click) brings the shelf back.</p>
-  <button id="reset-place" style="height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Reset shelf position</button>
-  <button id="reading" style="height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Reading: scrolling</button>
-  <button id="posture" style="height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Reader: upright</button>
-  <button id="sound" style="height:36px;font-size:14px;padding:0 18px;background:#2c2c2e;color:#f5f5f7;margin-top:4px">Sound on</button>
+  <button id="drive" class="btn2">Connect Google Drive</button>
+  <button id="drive-redirect" class="btn2" style="display:none">Sign in here instead</button>
+  <p id="drive-status"></p>
+  <p id="drive-covers"></p>
+  <p class="desc">All 151 Uncanny X-Men, #177–327 — just the shelf and the issues, in your actual room. <b>Drag</b> or use the <b>thumbstick</b> to spin it, tap a side cover to centre it, <b>tap the centred cover</b> to open it, hold it to inspect. <b>Grab the wood board</b> to move the shelf (thumbstick while holding: closer/farther and turn). Reading is just the comic: <b>drag the page</b> or push the thumbstick to scroll, <b>drag an edge handle</b> for width, hold the <b>grip</b> while pointing at it to move it, <b>B to go back</b>, <b>tap A for two-page spreads</b> (tap again for single pages), <b>hold A for a moment</b> to switch between your upright and reclined reader positions — each one remembers where you left it, and grip-moving the reclined comic re-aims its tilt at you, and <b>keep scrolling past the back cover</b> to open the next issue. <b>Click the thumbstick while reading</b> to switch between scrolling (the default) and one whole page at a time — flick the thumbstick down/up, swipe, or tap the right/left side to turn one page; one more next past the back cover opens the next issue. <b>Click a book spine under the shelf</b> to change series (drag the books sideways if there are more than fit; a thumbstick up/down flick still works too); the little <b>slider under the comic</b> dims the room while you read — the handles and slider fade away after a few seconds, point at them to bring them back. <b>Click the thumbstick</b> to spread the whole run across the room as a cover wall — click any cover to read it, B returns to the wall, B again (or another thumbstick click) brings the shelf back.</p>
+  <button id="reset-place" class="btn2">Reset shelf position</button>
+  <button id="reading" class="btn2">Reading: scrolling</button>
+  <button id="posture" class="btn2">Reader: upright</button>
+  <button id="sound" class="btn2">Sound on</button>
 </div></div>
-<script type="module" src="app.js?v=0.9.18-2026-12-24"></script>
+<script type="module" src="app.js?v=0.9.19-2026-12-24"></script>
 </body>
 </html>
